@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Muskan &amp; Sanchit | 18 January 2027</title>
+<style>
+    * {
+        box-sizing: border-box
+    }
+
+    html {
+        scroll-behavior: smooth
+    }
+
+    body {
+        margin: 0;
+        background: #30101b;
+        color: #653331;
+        font: 17px/1.6 Georgia, serif;
+        text-align: center
+    }
+
+    body:before {
+        content: '';
+        position: fixed;
+        inset: -50px;
+        background: url(seal.webp) center/cover;
+        filter: blur(40px);
+        opacity: .45;
+        z-index: -1
+    }
+
+    main,
+    #gate {
+        width: min(100%, max(410px, 58.7svh));
+        margin: auto;
+        background: #fff7ee;
+        container-type: inline-size;
+        position: relative;
+        box-shadow: 0 0 50px #26071188
+    }
+
+    #gate {
+        position: fixed;
+        inset: 0;
+        height: 100dvh;
+        z-index: 10;
+        cursor: pointer;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #e6d6bb url(seal.webp) center/100% 100%;
+        transition: opacity .65s
+    }
+
+    video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: fill
+    }
+
+    #gate:after {
+        content: '';
+        position: absolute;
+        left: 33%;
+        top: 33%;
+        width: 34%;
+        height: 21%;
+        border-radius: 50%;
+        animation: pulse 1.8s infinite
+    }
+
+    @keyframes pulse {
+        50% {
+            box-shadow: 0 0 34px 9px #ffe798
+        }
+    }
+
+    #gate.playing:after {
+        display: none
+    }
+
+    header {
+        height: 100svh;
+        background: url(sky.webp) center/100% 100%;
+        position: relative
+    }
+
+    h1,
+    h2,
+    h3 {
+        font: italic 9cqw/1.16 'Edwardian Script ITC', 'Snell Roundhand', 'URW Chancery L', Georgia, serif;
+        margin: 12px auto 22px;
+        font-weight: 400
+    }
+
+    h1 {
+        position: absolute;
+        top: 20%;
+        width: 100%;
+        height: 32%;
+        display: grid;
+        align-content: center;
+        margin: 0;
+        padding: 0 6%;
+        font-size: min(10cqw, 6svh);
+        text-shadow: 0 1px white
+    }
+
+    h1 span {
+        font-size: .68em;
+        color: #a37943
+    }
+
+    section {
+        padding: 64px 7%;
+        overflow-wrap: anywhere;
+        background: radial-gradient(ellipse, #fffdfa, #ffefe8)
+    }
+
+    section:before {
+        content: '✧  ❀  ✧';
+        color: #bb9149;
+        display: block;
+        letter-spacing: 4px;
+        margin-bottom: 15px
+    }
+
+    .dark,
+    #book {
+        color: #ffecd4;
+        background: radial-gradient(ellipse at 50% 35%, #a02a41, #69071f 80%);
+        box-shadow: inset 0 0 45px #43021855
+    }
+
+    #scroll {
+        background: linear-gradient(90deg, #eac995, #fff4de 9% 91%, #eac995);
+        border: 6px double #c1924a;
+        padding: 26px 6%;
+        position: relative;
+        transform: scaleY(.05);
+        transition: transform 1s;
+        transform-origin: top
+    }
+
+    #scroll.show {
+        transform: none
+    }
+
+    #scroll:before,
+    #scroll:after {
+        content: '';
+        height: 23px;
+        position: absolute;
+        left: -9%;
+        width: 118%;
+        border-radius: 24px;
+        background: linear-gradient(#b87b38, #ffeabd, #fff5db, #b6752a);
+        box-shadow: 0 4px 8px #73362255;
+        top: -13px
+    }
+
+    #scroll:after {
+        top: auto;
+        bottom: -13px
+    }
+
+    button,
+    a,
+    summary {
+        cursor: pointer;
+        font: inherit
+    }
+
+    button,
+    a {
+        background: #841c36;
+        color: #fff6e3;
+        border: 1px solid #c19a62;
+        padding: 9px 17px;
+        border-radius: 24px;
+        text-decoration: none;
+        display: inline-block
+    }
+
+    small,
+    summary {
+        letter-spacing: 2px;
+        font: 600 11px/1.6 system-ui;
+        text-transform: uppercase;
+        letter-spacing: 2px
+    }
+
+    img {
+        display: block;
+        margin: auto;
+        width: 100%
+    }
+
+    #us {
+        width: 74%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        object-position: center 13%;
+        border-radius: 50%;
+        border: 8px double #caa45e;
+        outline: 3px dotted #d4ac68;
+        outline-offset: 6px;
+        margin: 40px auto
+    }
+
+    #pull {
+        width: 100%;
+        height: 55cqw;
+        background: linear-gradient(#fff5db, #f3dfba);
+        border: 6px double #caa568;
+        border-radius: 24px;
+        color: #804231;
+        touch-action: none;
+        box-shadow: 0 10px 20px #40061855
+    }
+
+    b {
+        display: block;
+        margin: 15px auto;
+        border-radius: 50%;
+        width: 74px;
+        line-height: 66px;
+        border: 4px double #ac6351;
+        background: radial-gradient(#a62734, #5c0411);
+        color: #ffe7bd;
+        box-shadow: 0 3px 6px #3213;
+        font-size: 14px
+    }
+
+    #count {
+        font-size: 5cqw
+    }
+
+    #photo {
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        object-position: center 22%;
+        border: 9px solid white;
+        box-shadow: 0 9px 20px #43141c40;
+        cursor: zoom-in;
+        transform: rotate(3deg)
+    }
+
+    .stack {
+        width: 82%;
+        margin: 48px auto 36px;
+        background: #e3c9a8;
+        transform: rotate(-6deg);
+        box-shadow: 10px -10px white, 12px -12px 8px #0002
+    }
+
+    #book,
+    #leaf {
+        padding: 34px 6%;
+        border: 7px double #d1ad73;
+        border-radius: 8px;
+        box-shadow: 0 10px 24px #48071d45;
+        min-height: 118cqw
+    }
+
+    #book button {
+        display: block;
+        width: 100%;
+        border: 0;
+        border-bottom: 1px dotted #f4d9b488;
+        background: none;
+        text-align: left;
+        border-radius: 0;
+        padding: 12px 4px
+    }
+
+    #book button:after {
+        content: '›';
+        float: right
+    }
+
+    #leaf {
+        background: linear-gradient(#fffdf5 48%, #e2cdb6 50%, #fffdf5 52%);
+        transform-origin: left
+    }
+
+    #leaf img {
+        width: 60%;
+        margin: 12px auto 38px;
+        border: 4px double #c8a05d;
+        border-radius: 12px
+    }
+
+    #leaf button,
+    #leaf a {
+        font-size: 14px;
+        margin: 4px;
+        padding: 9px
+    }
+
+    @keyframes turn {
+        from {
+            transform: perspective(800px) rotateY(-85deg);
+            opacity: .25
+        }
+    }
+
+    #venue {
+        border-radius: 22px;
+        border: 2px solid #f2d49e
+    }
+
+    .address {
+        background: #fff8ee;
+        color: #6b3030;
+        position: relative;
+        margin: -30px 5% 0;
+        padding: 24px;
+        border-radius: 18px
+    }
+
+    dialog {
+        border: 0;
+        background: transparent;
+        width: min(540px, 100%);
+        padding: 10px;
+        color: white
+    }
+
+    dialog::backdrop {
+        background: #170711e8
+    }
+
+    dialog img {
+        max-height: 73svh;
+        object-fit: contain;
+        margin: 14px auto
+    }
+
+    #sound {
+        position: fixed;
+        right: max(14px, calc(50% - max(190px, 28svh)));
+        bottom: 20px;
+        z-index: 5;
+        background: #fff8eced;
+        color: #781830;
+        border-radius: 50%;
+        width: 46px;
+        height: 46px;
+        padding: 0
+    }
+
+    em {
+        position: fixed;
+        top: -30px;
+        pointer-events: none;
+        z-index: 3;
+        background: linear-gradient(40deg, #a00b37, #ffb6c6);
+        width: 9px;
+        height: 13px;
+        border-radius: 90% 10% 80% 30%;
+        animation: fall 9s linear infinite;
+        opacity: .7
+    }
+
+    @keyframes fall {
+        to {
+            transform: translate(44px, 110vh) rotate(630deg)
+        }
+    }
+
+    details {
+        padding: 25px
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        font: 16px Georgia;
+        border: 1px solid tan
+    }
+
+    label {
+        display: block;
+        text-align: left;
+        margin: 10px
+    }
+
+    p {
+        white-space: pre-line
+    }
+
+    [hidden] {
+        display: none !important
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        * {
+            animation: none !important;
+            transition: none !important
+        }
+
+        em {
+            display: none
+        }
+    }
+
+    #gate {
+        overflow: hidden;
+        background: #f8e8c9;
+        transition: opacity .6s
+    }
+
+    #gate:before,
+    .lid {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url(seal.webp) center/100% 100%
+    }
+
+    #gate:before {
+        clip-path: polygon(0 20%, 50% 48%, 100% 20%, 100% 100%, 0 100%)
+    }
+
+    .lid {
+        clip-path: polygon(0 0, 100% 0, 100% 20%, 73% 39%, 73% 56%, 27% 56%, 27% 39%, 0 20%);
+        transform-origin: top;
+        transition: transform 1.1s ease-in-out
+    }
+
+    #gate.playing .lid {
+        transform: perspective(1300px) rotateX(106deg)
+    }
+
+    #gate.playing:before {
+        transform: translateY(106%);
+        transition: transform 1s .55s ease-in
+    }
+
+    .note {
+        position: absolute;
+        top: 59%;
+        left: 0;
+        width: 100%;
+        font: normal min(8cqw, 5svh) Georgia;
+        color: #791c27;
+        transition: opacity .3s
+    }
+
+    .note small {
+        display: block;
+        margin-top: 2svh;
+        font-size: min(3cqw, 2svh)
+    }
+
+    .note small:last-child {
+        font-size: min(2.5cqw, 1.7svh);
+        color: #693816
+    }
+
+    .playing .note {
+        opacity: 0
+    }
+
+    #gate:after {
+        left: 28%;
+        width: 44%;
+        height: 25%;
+        top: 28%
+    }
+
+    .top,
+    .day {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        top: 15%
+    }
+
+    .day {
+        top: 46%
+    }
+
+    h1 {
+        top: 18%;
+        height: 26%;
+        font-size: min(11cqw, 6.5svh)
+    }
+
+    #leaf img {
+        object-fit: cover
+    }
+
+    #us {
+        object-position: center 4%
+    }
+
+    #book button {
+        padding: 18px 4px
+    }
+
+    #book button small {
+        float: right;
+        margin: 6px
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+        .lid {
+            transition: none
+        }
+    }
+</style>
+
+<body style="overflow:hidden"><button id=gate aria-label="Tap to reveal the wedding invitation"><span
+            class="lid"></span><span class="note">शुभ विवाह<small>Muskan &amp; Sanchit</small><small>Tap to open
+                ↓</small></span></button>
+    <audio id=music loop src=music.m4a></audio><button id=sound aria-label="Toggle music">♫</button>
+    <main inert>
+        <header><small class="top">The wedding of</small>
+            <h1 id=names></h1><small class="day">18 January 2027 · Sirsa</small>
+        </header>
+        <section>
+            <div id=scroll>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥<p
+                    id=parents></p>invite you to celebrate the wedding of their daughter<h2>
+                    Muskan<br><small>with</small><br>Sanchit</h2>
+                <p id=family></p>❦
+            </div>
+        </section>
+        <section><small>Getting to know us</small>
+            <h2>Meet the Couple</h2><img src=1.webp id=us alt="The couple">
+            <h3 id=both></h3>
+        </section>
+        <section class=dark><small>A little surprise</small>
+            <h2>Save the Date</h2><button id=pull><b>PULL</b><small>Pull down to reveal ↓</small></button>
+            <div id=reveal hidden>
+                <h3 id=when></h3>
+                <p id=count></p><button id=calendar>Add to calendar</button>
+            </div>
+        </section>
+        <section><small>Glimpses of us</small>
+            <h2>Photo Memories</h2>
+            <div class=stack><img id=photo src=2.webp alt="Open photo gallery" tabindex=0></div>
+            <div id=nav></div>
+        </section>
+        <section>
+            <div id=book>
+                <h2>Wedding Functions</h2><small>Tap to open the book</small>
+            </div>
+            <div id=leaf hidden></div>
+        </section>
+        <section class=dark>
+            <h2>Wedding Venue</h2><img id=venue src=venue.webp alt="Illustrated wedding decor">
+            <div class=address>
+                <p id=place></p><a id=map target=_blank>Get directions ↗</a>
+            </div>
+        </section>
+        <section><i>Two souls, one heart, one beautiful journey.</i><b id=seal>♥</b>
+            <h2 id=sign></h2>
+            <p>Thank you for being part of our celebration.</p><a id=rsvp>RSVP on WhatsApp</a>
+        </section>
+    </main>
+    <dialog id=zoom><button onclick="this.parentNode.close()">Close ×</button><img id=full src=2.webp alt="Full photo">
+        <div id=controls></div>
+    </dialog>
+    <script src=app.js></script>
+</body>
+
+</html>
